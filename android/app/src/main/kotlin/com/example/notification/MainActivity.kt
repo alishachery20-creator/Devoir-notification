@@ -19,8 +19,8 @@ import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
     companion object {
-        private const val CHANNEL_NAME = "Demo Notifications"
-        private const val CHANNEL_DESCRIPTION = "Notification demo channel"
+        private const val CHANNEL_NAME = "Notifikasyon lokal"
+        private const val CHANNEL_DESCRIPTION = "Chanèl pou notifikasyon lokal"
         private const val METHOD_CHANNEL = "com.example.notification/native_notifications"
         private const val REQUEST_PERMISSION_CODE = 1001
 
@@ -127,9 +127,9 @@ class MainActivity : FlutterActivity() {
     @SuppressLint("MissingPermission")
     private fun showImmediateNotification() {
         val notification = NotificationCompat.Builder(this, NotificationReceiver.CHANNEL_ID)
-            .setSmallIcon(android.R.drawable.ic_dialog_info)
-            .setContentTitle("Immediate Notification")
-            .setContentText("Sa a paret touswit apre ou peze bouton an.")
+            .setSmallIcon(android.R.drawable.ic_dialog_email)
+            .setContentTitle("Notifikasyon rapid")
+            .setContentText("Voye touswit apre ou fin klike sou bouton an.")
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setAutoCancel(true)
             .build()
@@ -140,17 +140,17 @@ class MainActivity : FlutterActivity() {
     @SuppressLint("MissingPermission")
     private fun showBigTextNotification() {
         val longMessage =
-            "Sa a se yon notifikasyon ak gwo teks. Li itil le ou bezwen voye plis detay " +
-                "bay itilizate a, tankou rezime yon nouvel, yon rapo aktivite, oswa enfomasyon " +
-                "enpotan sou pwochen aksyon yo."
+            "Sa a se yon notifikasyon ak teks long. Li itil le ou bezwen bay plis detay, " +
+                "tankou rezime yon nouvel, yon rapo aktivite, oswa enfomasyon enpotan sou " +
+                "pwochen aksyon yo."
 
         val notification = NotificationCompat.Builder(this, NotificationReceiver.CHANNEL_ID)
-            .setSmallIcon(android.R.drawable.ic_dialog_info)
-            .setContentTitle("Big Text Notification")
+            .setSmallIcon(android.R.drawable.ic_dialog_alert)
+            .setContentTitle("Mesaj detaye")
             .setContentText("Louvri notifikasyon an pou we tout mesaj la.")
             .setStyle(
                 NotificationCompat.BigTextStyle()
-                    .setBigContentTitle("Big Text Notification")
+                    .setBigContentTitle("Mesaj detaye")
                     .bigText(longMessage),
             )
             .setPriority(NotificationCompat.PRIORITY_HIGH)
@@ -163,10 +163,10 @@ class MainActivity : FlutterActivity() {
     private fun scheduleOneTimeNotification() {
         val intent = Intent(this, NotificationReceiver::class.java).apply {
             putExtra(NotificationReceiver.EXTRA_NOTIFICATION_ID, SCHEDULED_NOTIFICATION_ID)
-            putExtra(NotificationReceiver.EXTRA_TITLE, "Scheduled Notification")
+            putExtra(NotificationReceiver.EXTRA_TITLE, "Notifikasyon pwograme")
             putExtra(
                 NotificationReceiver.EXTRA_BODY,
-                "10 segonn pase: notifikasyon pwograme a rive.",
+                "Apre 10 segonn: notifikasyon pwograme a rive.",
             )
         }
 
@@ -194,7 +194,7 @@ class MainActivity : FlutterActivity() {
     private fun scheduleRepeatingNotification() {
         val intent = Intent(this, NotificationReceiver::class.java).apply {
             putExtra(NotificationReceiver.EXTRA_NOTIFICATION_ID, REPEATING_NOTIFICATION_ID)
-            putExtra(NotificationReceiver.EXTRA_TITLE, "Repeating Notification")
+            putExtra(NotificationReceiver.EXTRA_TITLE, "Notifikasyon repete")
             putExtra(
                 NotificationReceiver.EXTRA_BODY,
                 "Sa a se notifikasyon ki repete chak 15 minit.",

@@ -16,7 +16,7 @@ class NotificationDemoApp extends StatelessWidget {
 
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Notification Demo',
+      title: 'Sant notifikasyon',
       theme: ThemeData(
         useMaterial3: true,
         colorScheme: ColorScheme.fromSeed(seedColor: seed),
@@ -85,8 +85,8 @@ class _NotificationHomePageState extends State<NotificationHomePage> {
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
-        title: const Text(
-          'Notification Demo',
+                title: const Text(
+          'Sant notifikasyon',
           style: TextStyle(fontWeight: FontWeight.w700),
         ),
         flexibleSpace: Container(
@@ -104,7 +104,7 @@ class _NotificationHomePageState extends State<NotificationHomePage> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               const Text(
-                'Plizye tip notifikasyon',
+                'Notifikasyon disponib',
                 style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700),
               ),
               const SizedBox(height: 8),
@@ -114,50 +114,50 @@ class _NotificationHomePageState extends State<NotificationHomePage> {
               ),
               const SizedBox(height: 20),
               _NotificationActionCard(
-                title: 'Immediate Notification',
+                title: 'Notifikasyon rapid',
                 description:
-                    'Voye yon notifikasyon lokal imedyatman sou aparey la.',
-                icon: Icons.notifications_active_outlined,
+                    'Voye yon notifikasyon touswit sou aparey la.',
+                icon: Icons.flash_on_rounded,
                 onPressed: () => _runAction(
                   _notificationService.showImmediateNotification,
-                  'Notifikasyon imedya voye.',
+                  'Notifikasyon rapid la voye.',
                 ),
               ),
               _NotificationActionCard(
-                title: 'Scheduled Notification',
+                title: 'Notifikasyon pwograme',
                 description:
-                    'Pwograme yon notifikasyon ki paret 10 segonn apre klike a.',
-                icon: Icons.schedule_send_outlined,
+                    'Pwograme yon notifikasyon ki paret 10 segonn apre ou klike.',
+                icon: Icons.timer_outlined,
                 onPressed: () => _runAction(
                   _notificationService.scheduleNotification,
-                  'Notifikasyon pwograme pou 10 segonn.',
+                  'Notifikasyon an pwograme pou 10 segonn.',
                 ),
               ),
               _NotificationActionCard(
-                title: 'Repeating Notification',
+                title: 'Notifikasyon repete',
                 description:
-                    'Lanse yon notifikasyon ki repete chak 15 minit jiskaske ou anile li.',
-                icon: Icons.autorenew_rounded,
+                    'Lanse yon notifikasyon chak 15 minit jiskaske ou anile li.',
+                icon: Icons.repeat_on_rounded,
                 onPressed: () => _runAction(
                   _notificationService.scheduleRepeatingNotification,
-                  'Notifikasyon repete aktive (chak 15 minit).',
+                  'Notifikasyon repete yo aktive (chak 15 minit).',
                 ),
               ),
               _NotificationActionCard(
-                title: 'Big Text Notification',
+                title: 'Notifikasyon ak teks long',
                 description:
-                    'Montre yon notifikasyon ak yon gwo teks pou plis detay.',
-                icon: Icons.short_text_rounded,
+                    'Montre yon notifikasyon ak plis detay.',
+                icon: Icons.article_outlined,
                 onPressed: () => _runAction(
                   _notificationService.showBigTextNotification,
-                  'Notifikasyon Big Text voye.',
+                  'Notifikasyon ak teks long la voye.',
                 ),
               ),
               _NotificationActionCard(
-                title: 'Stop Repeating',
+                title: 'Sispann repete',
                 description:
-                    'Anile notifikasyon ki t ap repete yo pou pa kontinye resevwa yo.',
-                icon: Icons.cancel_schedule_send_outlined,
+                    'Anile notifikasyon ki t ap repete yo.',
+                icon: Icons.notifications_off_outlined,
                 onPressed: () => _runAction(
                   _notificationService.cancelRepeatingNotification,
                   'Notifikasyon repete yo anile.',
@@ -233,8 +233,8 @@ class _ResearchNote extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
       ),
       child: const Text(
-        'Rechech bibliyotek: flutter_local_notifications ak firebase_messaging '
-        'se de solisyon estanda nan ekosistem Flutter pou notifikasyon avanse.',
+        'Resous: flutter_local_notifications ak firebase_messaging '
+        'se de solisyon estanda nan ekosistem Flutter.',
         style: TextStyle(height: 1.4),
       ),
     );

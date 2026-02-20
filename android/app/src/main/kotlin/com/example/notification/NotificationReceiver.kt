@@ -30,11 +30,11 @@ class NotificationReceiver : BroadcastReceiver() {
         createNotificationChannel(context)
 
         val notificationId = intent.getIntExtra(EXTRA_NOTIFICATION_ID, 1)
-        val title = intent.getStringExtra(EXTRA_TITLE) ?: "Notification"
-        val body = intent.getStringExtra(EXTRA_BODY) ?: "Ou gen yon nouvo alet."
+        val title = intent.getStringExtra(EXTRA_TITLE) ?: "Notifikasyon"
+        val body = intent.getStringExtra(EXTRA_BODY) ?: "Ou gen yon nouvo alèt."
 
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
-            .setSmallIcon(android.R.drawable.ic_dialog_info)
+            .setSmallIcon(android.R.drawable.ic_popup_reminder)
             .setContentTitle(title)
             .setContentText(body)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
@@ -62,10 +62,10 @@ class NotificationReceiver : BroadcastReceiver() {
 
         val channel = NotificationChannel(
             CHANNEL_ID,
-            "Demo Notifications",
+            "Notifikasyon lokal",
             NotificationManager.IMPORTANCE_HIGH,
         ).apply {
-            description = "Notification demo channel"
+            description = "Chanèl pou notifikasyon lokal"
         }
 
         val manager = context.getSystemService(NotificationManager::class.java)
